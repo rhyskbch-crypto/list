@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Done Example</title>
+  
+</head>
+<body>
+
+  <h3> Click a task to mark it done:</h3>
+  <ul id="task-list">
+    <li>Buy groceries</li>
+    <li class="done">Wash the dishes</li>
+    <li>Read 2 storybook</li>
+    <li>make food </li>
+    <li>walk the dog</li>
+  </ul>
+    
+    <div class="container">
+
+        <header>
+            <h1> To-Do List </h1>
+            <p>Organize your day</p>
+        </header>
+
+        <div class="stats">
+            <div class="stat-box">
+                <h2 id="totalTasks">0</h2>
+                <p>Total Tasks</p>
+            </div>
+
+            <div class="stat-box">
+                <h2 id="completedTasks">0</h2>
+                <p>Completed</p>
+            </div>
+
+            <div class="stat-box">
+                <h2 id="pendingTasks">0</h2>
+                <p>Pending</p>
+            </div>
+        </div>
+
+        <div class="input-area">
+            <input
+                type="text"
+                id="taskInput"
+                placeholder="What do you need to do?"
+            >
+
+            <button id="addBtn" onclick="addTask()">
+                + Add Task
+            </button>
+        </div>
+
+        <div class="search-area">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search tasks..."
+                oninput="displayTasks()"
+            >
+        </div>
+
+        <div class="filters">
+            <button class="filter active" onclick="filterTasks('all', this)">
+                All
+            </button>
+
+            <button class="filter" onclick="filterTasks('pending', this)">
+                Pending
+            </button>
+
+            <button class="filter" onclick="filterTasks('completed', this)">
+                Completed
+            </button>
+        </div>
+
+        <ul id="taskList"></ul>
+
+        <div id="emptyMessage">
+            <h3>No tasks yet</h3>
+            <p>Add a task</p>
+        </div>
+
+
+    </div>
+
+     <script src="script.js"></script>😀
+    
+</body>
+</html>
+
+
+  <script>
+    const list = document.getElementById("task-list");
+
+    list.addEventListener("click", function (event) {
+      // Only toggle if the user clicked an <li> item
+      if (event.target.tagName === "LI") {
+        event.target.classList.toggle("done");
+      }
+    });
+  </script>
+ 
+<link rel="stylesheet" href="services.css">
+
+<button class="my-btn"><a href="index.html">Back to Home</a></button>
+
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Styled To-Do List</title>
+</head>
+<body>
+  <div class="todo-card">
+    <h1>To-Do List</h1>
+    <div class="input-row">
+      <input type="text" placeholder="Add a new task..." />
+      <button type="button">Add</button>
+    </div>
+    <ul class="todo-list">
+      <li class="todo-item">
+        <label class="todo-left">
+          <input type="checkbox" />
+          <span>Review project notes</span>
+        </label>
+        <button class="delete-btn" type="button">Delete</button>
+      </li>
+      <li class="todo-item completed">
+        <label class="todo-left">
+          <input type="checkbox" checked />
+          <span>Set up HTML layout</span>
+        </label>
+        <button class="delete-btn" type="button">Delete</button>
+      </li>
+    </ul>
+  </div>
+</body>
+</html>
