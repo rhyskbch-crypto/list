@@ -1,33 +1,71 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>To-Do List | your To-Do App</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Tasks | Rys</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <nav class="nav">
-    <a href="index.html">Home</a>
-    <a href="todo.html" class="active">To-Do List</a>
-  </nav>
+
+  <header class="navbar">
+    <div class="nav-container">
+    
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
+        <a href="todo.html" class="nav-cta active" aria-current="page">My Tasks</a>
+      </nav>
+    </div>
+  </header>
 
   <main class="container">
-    <h1>your To-Do List</h1>
+    <div class="page-heading">
+      <span class="section-label">STAY ORGANIZED</span>
+      <h1>My To-Do List</h1>
+      <p>Plan your day, complete your tasks and stay productive.</p>
+    </div>
+
+    <div class="todo-header">
+      <h2>My Tasks</h2>
+      <p id="task-counter" class="task-counter">0 tasks remaining</p>
+    </div>
 
     <form id="todo-form" class="todo-form">
       <input
         type="text"
         id="todo-input"
-        placeholder="Add a new task..."
+        placeholder="What needs to be done?"
         autocomplete="off"
+        maxlength="200"
         required
-      />
-      <button type="submit" class="btn">Add</button>
+      >
+      <button type="submit" class="btn">+ Add Task</button>
     </form>
 
-    <ul id="todo-list" class="todo-list"></ul>
+    <div class="todo-controls">
+      <div class="filters">
+        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter-btn" data-filter="active" aria-pressed="false">Active</button>
+        <button type="button" class="filter-btn" data-filter="completed" aria-pressed="false">Completed</button>
+      </div>
+
+      <button type="button" id="clear-completed" class="clear-btn">
+        Clear completed
+      </button>
+    </div>
+
+    <ul id="todo-list" class="todo-list" aria-live="polite"></ul>
   </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 4R media. Built with <span></span> creativity.</p>
+  </footer>
 
   <script src="app.js"></script>
 </body>

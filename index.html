@@ -1,28 +1,51 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Home | My To-Do App</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Rys creates practical web tools and productivity solutions.">
+  <title>Home | Rys</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <nav>
-     <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-       <a href="services.html">services</a>
-        <a href="contact.html">contact</a>
-  </nav>
+  <header class="navbar">
+    <div class="nav-container">
+   
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="active" aria-current="page">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
+        <a href="todo.html" class="nav-cta">My Tasks</a>
+      </nav>
+    </div>
+  </header>
 
   <main class="container home-card">
-    <img src="/OIP.jpg" alt="My profile photo" class="avatar" />
-    <h1>Hi, I'm Rys</h1>
+    <span class="section-label">WELCOME TO MY WEBSITE</span>
+
+    <img src="OIP.jpg" alt="Rys profile photo" class="avatar">
+
+    <h1>Hi, I'm Rys 👋</h1>
+
     <p class="intro">
-      I'm building simple, practical web tools to stay organized day to day.
-      Use the To-Do List page to add tasks, mark them complete, and keep track of your progress.
+      I'm passionate about technology, web development and creating
+      simple digital solutions that make everyday life easier.
+      Explore my services, learn more about me, or organize your
+      daily activities with my To-Do application.
     </p>
-    <a href="todo.html" class="btn">Open To-Do List →</a>
+
+    <a href="todo.html" class="btn">Explore My To-Do List &rarr;</a>
   </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 4R media. Built with <span></span> creativity.</p>
+  </footer>
+
+  <script src="app.js"></script>
 </body>
 </html>

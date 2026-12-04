@@ -1,25 +1,72 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About Us</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | Rys</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <nav>
-     <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-       <a href="services.html">services</a>
-        <a href="contact.html">contact</a>
-  </nav>
+
+  <header class="navbar">
+    <div class="nav-container">
+     
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html" class="active" aria-current="page">About</a>
+        <a href="services.html">Services</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
+        <a href="todo.html" class="nav-cta">My Tasks</a>
+      </nav>
+    </div>
+  </header>
 
   <main class="container">
-    <h1>About Us</h1>
-    <p class="intro">
-      We create straightforward productivity tools and clean web experiences that help individuals stay focused and organized.
-    </p>
+    <div class="page-heading">
+      <span class="section-label">GET TO KNOW ME</span>
+      <h1>About Me</h1>
+      <p>A little information about who I am and what I do.</p>
+    </div>
+
+    <div class="home-card">
+      <img src="OIP.jpg" alt="Rys profile photo" class="avatar">
+
+      <h2>Hello, I'm Rys!</h2>
+
+      <p class="intro">
+        I'm interested in technology, web development and digital innovation.
+        I enjoy learning new skills and building practical solutions that
+        make everyday activities easier.
+      </p>
+    </div>
+
+    <div class="card-grid">
+      <article class="info-card">
+        <div class="card-icon">💻</div>
+        <h3>Web Development</h3>
+        <p>I enjoy creating websites using HTML, CSS and JavaScript.</p>
+      </article>
+
+      <article class="info-card">
+        <div class="card-icon">🚀</div>
+        <h3>Innovation</h3>
+        <p>I'm always exploring new technologies and creative ideas.</p>
+      </article>
+
+      <article class="info-card">
+        <div class="card-icon">📚</div>
+        <h3>Continuous Learning</h3>
+        <p>I believe in improving my knowledge and skills every day.</p>
+      </article>
+    </div>
   </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 4R media. Built with <span></span> creativity.</p>
+  </footer>
+
 </body>
 </html>
-

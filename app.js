@@ -1,87 +1,173 @@
-const STORAGE_KEY = "my_todo_items_v1";
+
+const STORAGE_KEY = "rys_todo_items_v1";
 
 const form = document.getElementById("todo-form");
 const input = document.getElementById("todo-input");
 const list = document.getElementById("todo-list");
+const counter = document.getElementById("task-counter");
+const clearCompletedBtn = document.getElementById("clear-completed");
+const filterButtons = document.querySelectorAll(".filter-btn");
 
-let todos = loadTodos();
-renderTodos();
+let todos = [];
 
-function loadTodos() {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    return saved ? JSON.parse(saved) : [];
-  } catch {
-    return [];
-  }
+try {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+  todos = Array.isArray(saved) ? saved : [];
+} catch {
+  todos = [];
 }
+
+let currentFilter = "all";
 
 function saveTodos() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
 }
 
-function renderTodos() {
-  list.innerHTML = "";
+function updateCounter() {
+  if (!counter) return;
 
-  if (todos.length === 0) {
-    list.innerHTML = '<li style="color:#6b7280;">No tasks yet. Add one above!</li>';
+  const remaining = todos.filter(todo => !todo.completed).length;
+  counter.textContent = `${remaining} ${remaining === 1 ? "task" : "tasks"} remaining`;
+}
+
+function renderTodos() {
+  if (!list) return;
+
+  list.innerHTML = "";
+  updateCounter();
+
+  const visibleTodos = todos.filter(todo => {
+    if (currentFilter === "active") return !todo.completed;
+    if (currentFilter === "completed") return todo.completed;
+    return true;
+  });
+
+  if (visibleTodos.length === 0) {
+    const empty = document.createElement("li");
+    empty.className = "empty-state";
+
+    empty.textContent = currentFilter === "all"
+      ? "No tasks yet. Add your first task!"
+      : `No ${currentFilter} tasks right now.`;
+
+    list.appendChild(empty);
     return;
   }
 
-  todos.forEach((todo) => {
+  visibleTodos.forEach(todo => {
     const li = document.createElement("li");
     li.className = `todo-item ${todo.completed ? "completed" : ""}`;
 
-    const leftDiv = document.createElement("div");
-    leftDiv.className = "todo-left";
+    const label = document.createElement("label");
+    label.className = "todo-left";
 
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";
     checkbox.checked = todo.completed;
-    checkbox.addEventListener("change", () => toggleTodo(todo.id));
+    checkbox.setAttribute("aria-label", `Complete ${todo.text}`);
+
+    checkbox.addEventListener("change", () => {
+      todo.completed = checkbox.checked;
+      saveTodos();
+      renderTodos();
+    });
 
     const span = document.createElement("span");
+    span.className = "todo-text";
     span.textContent = todo.text;
 
     const deleteBtn = document.createElement("button");
+    deleteBtn.type = "button";
     deleteBtn.className = "delete-btn";
     deleteBtn.textContent = "Delete";
-    deleteBtn.addEventListener("click", () => deleteTodo(todo.id));
+    deleteBtn.setAttribute("aria-label", `Delete ${todo.text}`);
 
-    leftDiv.append(checkbox, span);
-    li.append(leftDiv, deleteBtn);
+    deleteBtn.addEventListener("click", () => {
+      todos = todos.filter(item => item.id !== todo.id);
+      saveTodos();
+      renderTodos();
+    });
+
+    label.append(checkbox, span);
+    li.append(label, deleteBtn);
     list.appendChild(li);
   });
 }
 
-function addTodo(text) {
-  todos.unshift({
-    id: Date.now().toString(),
-    text: text.trim(),
-    completed: false,
+if (form && input && list) {
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+
+    const text = input.value.trim();
+
+    if (!text) return;
+
+    todos.unshift({
+      id: `${Date.now()}-${Math.random()}`,
+      text,
+      completed: false
+    });
+
+    saveTodos();
+    renderTodos();
+
+    input.value = "";
+    input.focus();
   });
-  saveTodos();
+
+  filterButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      currentFilter = button.dataset.filter;
+
+      filterButtons.forEach(btn => {
+        const active = btn === button;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+
+      renderTodos();
+    });
+  });
+
+  if (clearCompletedBtn) {
+    clearCompletedBtn.addEventListener("click", () => {
+      todos = todos.filter(todo => !todo.completed);
+      saveTodos();
+      renderTodos();
+    });
+  }
+
   renderTodos();
 }
 
-function toggleTodo(id) {
-  todos = todos.map((todo) =>
-    todo.id === id ? { ...todo, completed: !todo.completed } : todo
-  );
-  saveTodos();
-  renderTodos();
-}
+const contactForm = document.getElementById("contact-form");
+const statusText = document.getElementById("form-status");
 
-function deleteTodo(id) {
-  todos = todos.filter((todo) => todo.id !== id);
-  saveTodos();
-  renderTodos();
-}
+if (contactForm && statusText) {
+  contactForm.addEventListener("submit", event => {
+    event.preventDefault();
 
-form.addEventListener("submit", (e) => {
-  e.preventDefault();
-  if (!input.value.trim()) return;
-  addTodo(input.value);
-  input.value = "";
-  input.focus();
-});
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    statusText.className = "form-status";
+
+    if (!name || !email || !message) {
+      statusText.textContent = "Please complete all required fields.";
+      statusText.classList.add("error");
+      return;
+    }
+
+    statusText.textContent =
+      `Thank you, ${name}! Your message has been received.`;
+
+    statusText.classList.add("success");
+    contactForm.reset();
+  });
+
+  contactForm.addEventListener("reset", () => {
+    statusText.textContent = "";
+    statusText.className = "form-status";
+  });
+}

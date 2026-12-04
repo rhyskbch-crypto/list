@@ -1,34 +1,69 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Blog |Rys</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog | Rys</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
   <header class="navbar">
     <div class="nav-container">
-      <nav class="nav-links" aria-label="Main Navigation">
+      
+
+      <nav class="nav-links" aria-label="Main navigation">
         <a href="index.html">Home</a>
-        <a href="about.html">About Us</a>
+        <a href="about.html">About</a>
         <a href="services.html">Services</a>
-        <a href="blog.html" class="active">Blog</a>
-        <a href="todo.html" class="nav-cta">To-Do List</a>
+        <a href="blog.html" class="active" aria-current="page">Blog</a>
+        <a href="contact.html">Contact</a>
+        <a href="todo.html" class="nav-cta">My Tasks</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <h1>Blog</h1>
-    <article style="margin-bottom: 1.25rem; padding-bottom: 1rem; border-bottom: 1px solid #e5e7eb;">
-      <h2 style="font-size: 1.15rem; margin-bottom: 0.35rem;">How Daily To-Do Lists Reduce Mental Clutter</h2>
-      <p style="color: #4b5563;">Writing down your top three priorities each morning keeps your day intentional.</p>
+    <div class="page-heading">
+      <span class="section-label">MY THOUGHTS & IDEAS</span>
+      <h1>My Blog</h1>
+      <p>Articles about technology, productivity and web development.</p>
+    </div>
+
+    <article class="article">
+      <p class="article-meta">PRODUCTIVITY · 5 MIN READ</p>
+      <h2>How Daily To-Do Lists Reduce Mental Clutter</h2>
+      <p>
+        Writing down your top priorities each morning helps you
+        organize your thoughts, manage your time and stay focused
+        on what matters most.
+      </p>
     </article>
-    <article>
-      <h2 style="font-size: 1.15rem; margin-bottom: 0.35rem;">Building Fast Static Websites</h2>
-      <p style="color: #4b5563;">Why plain HTML, CSS, and JavaScript remain the easiest way to ship personal projects.</p>
+
+    <article class="article">
+      <p class="article-meta">WEB DEVELOPMENT · 6 MIN READ</p>
+      <h2>Building Fast Static Websites</h2>
+      <p>
+        HTML, CSS and JavaScript remain excellent tools for
+        building lightweight, responsive and accessible websites.
+      </p>
+    </article>
+
+    <article class="article">
+      <p class="article-meta">TECHNOLOGY · 4 MIN READ</p>
+      <h2>Why Learning Technology Matters</h2>
+      <p>
+        Understanding digital technology opens opportunities
+        to solve problems, improve productivity and develop
+        valuable skills.
+      </p>
     </article>
   </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 4R media. Built with <span></span> creativity.</p>
+  </footer>
+
 </body>
 </html>

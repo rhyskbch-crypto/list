@@ -1,11 +1,228 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
+  <meta name="description" content="Contact Rys for web design, technology, teaching and consulting enquiries.">
+  <title>Contact</title>
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  
+
+  <header class="navbar">
+    <div class="nav-container">
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html" class="active" aria-current="page">Contact</a>
+        <a href="todo.html" class="nav-cta">My Tasks</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contact-page">
+
+    <section class="contact-hero">
+      <span class="section-label">LET'S CONNECT</span>
+      <h1>Let's Talk About Your Ideas</h1>
+      <p>
+        Have a question, a project idea or need help with technology?
+        I'd love to hear from you. Send me a message and let's create
+        something amazing together.
+      </p>
+    </section>
+
+    <section class="contact-layout">
+
+      <div class="contact-information">
+
+        <span class="section-label">GET IN TOUCH</span>
+        <h2>Let's Start a Conversation</h2>
+
+        <p class="contact-description">
+          Whether you need a website, want to learn web development,
+          or simply have a question, feel free to reach out.
+        </p>
+
+        <div class="contact-detail">
+          <div class="contact-icon">📧</div>
+          <div>
+            <h3>Email Address</h3>
+            <p>For enquiries, questions and collaborations.</p>
+            <a href="mailto:your-username@gmail.com">
+              your-email@example.com
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-detail">
+          <div class="contact-icon">💻</div>
+          <div>
+            <h3>Web Development</h3>
+            <p>
+              Website design, development and creative digital projects.
+            </p>
+          </div>
+        </div>
+
+        <div class="contact-detail">
+          <div class="contact-icon">📚</div>
+          <div>
+            <h3>Teaching & Learning</h3>
+            <p>
+              Learn HTML, CSS, JavaScript and digital technology.
+            </p>
+          </div>
+        </div>
+
+        <div class="contact-detail">
+          <div class="contact-icon">🕒</div>
+          <div>
+            <h3>Availability</h3>
+            <p>
+              Send a message anytime. I'll respond as soon as possible.
+            </p>
+          </div>
+        </div>
+
+        <div class="social-section">
+          <h3>Connect With Me</h3>
+          <p>Follow and subscribe my journey and stay connected.</p>
+
+          <div class="social-links">
+            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">youtube</a>
+            <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer">tiktok</a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="contact-form-container">
+
+        <span class="section-label">SEND A MESSAGE</span>
+        <h2>Contact Form</h2>
+
+        <p class="form-description">
+          Fill in the details below and tell me how I can help you.
+        </p>
+
+        <form id="contact-form" class="contact-form">
+
+          <div class="form-row">
+
+            <div class="form-group">
+              <label for="name">Full Name *</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Your full name"
+                maxlength="100"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="username@email.com"
+                required
+              >
+            </div>
+
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number (A must)</label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              placeholder="Enter your phone number"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="topic">What would you like to discuss? *</label>
+            <select id="topic" name="topic" required>
+              <option value="">Select a subject</option>
+              <option value="General Inquiry">General Inquiry</option>
+              <option value="Web Design">Web Design</option>
+              <option value="Web Development">Web Development</option>
+              <option value="Teaching">Teaching</option>
+              <option value="Consulting">Consulting</option>
+              <option value="Technology">Technology</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="budget">Project Budget (Optional)</label>
+            <select id="budget" name="budget">
+              <option value="">Select your budget</option>
+              <option value="Not decided">Not decided yet</option>
+              <option value="Below $100">Below $100</option>
+              <option value="$100 - $300">$100 - $300</option>
+              <option value="$300 - $500">$300 - $500</option>
+              <option value="Above $500">Above $500</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Your Message *</label>
+            <textarea
+              id="message"
+              name="message"
+              placeholder="Tell me more about your project, question or idea..."
+              rows="6"
+              maxlength="2000"
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn">
+            Send Message →
+          </button>
+
+          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+
+          <p class="privacy-note">
+            Your information is requested only to respond to your enquiry.
+          </p>
+
+        </form>
+
+      </div>
+
+    </section>
+
+    <section class="contact-bottom">
+      <h2>Have an Idea? Let's Make It Happen!</h2>
+      <p>
+        Every great project begins with a conversation.
+        Don't hesitate to get in touch.
+      </p>
+      <a href="mailto:your-username@example.com" class="btn btn-gold">
+        Email Me Today →
+      </a>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 4R media. All Rights Reserved.</p>
+    <p>Built with <span></span> and creativity.</p>
+  </footer>
+
+  <script src="app.js"></script>
+
 </body>
 </html>

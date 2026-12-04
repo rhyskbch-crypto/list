@@ -1,27 +1,80 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Services | Rys</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-   <nav>
-     <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-       <a href="services.html">services</a>
-        <a href="contact.html">contact</a>
-  </nav>
+
+  <header class="navbar">
+    <div class="nav-container">
+     
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html" class="active" aria-current="page">Services</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
+        <a href="todo.html" class="nav-cta">My Tasks</a>
+      </nav>
+    </div>
+  </header>
 
   <main class="container">
-    <h1>Services</h1>
-    <ul class="todo-list">
-      <li class="todo-item"><strong>Web Design</strong> — Clean, responsive websites built with modern HTML & CSS.</li>
-      <li class="todo-item"><strong>Productivity Tools</strong> — Custom task trackers and workflow utilities.</li>
-      <li class="todo-item"><strong>Consulting</strong> — Practical advice on simplifying digital workflows.</li>
-      <li class="todo-item"><strong>teaching</strong> — teaching web devolopment and how digital gadgets works</li>
-    </ul>
+    <div class="page-heading">
+      <span class="section-label">WHAT I OFFER</span>
+      <h1>My Services</h1>
+      <p>Practical digital solutions and technology services.</p>
+    </div>
+
+    <div class="card-grid">
+
+      <article class="info-card">
+        <div class="card-icon">🎨</div>
+        <h3>Web Design</h3>
+        <p>
+          Clean, attractive and responsive websites built using
+          modern HTML and CSS.
+        </p>
+      </article>
+
+      <article class="info-card">
+        <div class="card-icon">📋</div>
+        <h3>Productivity Tools</h3>
+        <p>
+          Simple task trackers and workflow tools that help
+          individuals stay organized.
+        </p>
+      </article>
+
+      <article class="info-card">
+        <div class="card-icon">💡</div>
+        <h3>Consulting</h3>
+        <p>
+          Practical ideas and guidance on simplifying digital
+          activities and workflows.
+        </p>
+      </article>
+
+      <article class="info-card">
+        <div class="card-icon">👨‍🏫</div>
+        <h3>Teaching</h3>
+        <p>
+          Teaching web development fundamentals and explaining
+          how digital devices and technologies work.
+        </p>
+      </article>
+
+    </div>
   </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 4R media. Built with <span></span> creativity.</p>
+  </footer>
+
 </body>
 </html>
